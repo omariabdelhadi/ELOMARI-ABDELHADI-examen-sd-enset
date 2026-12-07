@@ -34,7 +34,7 @@ public class BeneficiaryCommandController {
 
     @PutMapping("/{id}")
     @Operation(summary = "Modifier un bénéficiaire", description = "Le corps contient name, firstName, rib et personType.")
-    public CompletableFuture<Void> update(@PathVariable UUID id, @Valid @RequestBody BeneficiaryRequest request) {
+    public CompletableFuture<Void> update(@PathVariable("id") UUID id, @Valid @RequestBody BeneficiaryRequest request) {
         BeneficiaryDto existing = findById(id);
         if (existing == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Bénéficiaire introuvable.");
         if (!existing.rib().equals(request.rib())) ensureRibAvailable(request.rib(), id);
@@ -44,7 +44,7 @@ public class BeneficiaryCommandController {
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Supprimer un bénéficiaire")
-    public CompletableFuture<Void> delete(@PathVariable UUID id) {
+    public CompletableFuture<Void> delete(@PathVariable("id") UUID id) {
         if (findById(id) == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Bénéficiaire introuvable.");
         return commands.send(new DeleteBeneficiaryCommand(id));
     }

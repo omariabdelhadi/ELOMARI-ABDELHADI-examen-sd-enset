@@ -24,11 +24,11 @@ public class BeneficiaryQueryController {
     @GetMapping @Operation(summary = "Lister les bénéficiaires")
     public List<BeneficiaryDto> all() { return queries.query(new GetAllBeneficiariesQuery(), ResponseTypes.multipleInstancesOf(BeneficiaryDto.class)).join(); }
     @GetMapping("/{id}") @Operation(summary = "Consulter un bénéficiaire par identifiant")
-    public BeneficiaryDto byId(@PathVariable UUID id) { return notFound(queries.query(new GetBeneficiaryByIdQuery(id), BeneficiaryDto.class).join()); }
+    public BeneficiaryDto byId(@PathVariable("id") UUID id) { return notFound(queries.query(new GetBeneficiaryByIdQuery(id), BeneficiaryDto.class).join()); }
     @GetMapping("/rib/{rib}") @Operation(summary = "Consulter un bénéficiaire par RIB")
-    public BeneficiaryDto byRib(@PathVariable String rib) { return notFound(queries.query(new GetBeneficiaryByRibQuery(rib), BeneficiaryDto.class).join()); }
+    public BeneficiaryDto byRib(@PathVariable("rib") String rib) { return notFound(queries.query(new GetBeneficiaryByRibQuery(rib), BeneficiaryDto.class).join()); }
     @GetMapping("/{id}/events") @Operation(summary = "Afficher l'historique des événements")
-    public List<EventView> events(@PathVariable UUID id) {
+    public List<EventView> events(@PathVariable("id") UUID id) {
         List<EventView> history = eventStore.readEvents(id.toString()).asStream()
                 .map(event -> new EventView(event.getTimestamp().toString(), event.getPayloadType().getSimpleName(), event.getPayload()))
                 .toList();
