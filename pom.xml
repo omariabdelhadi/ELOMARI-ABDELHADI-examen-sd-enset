@@ -8,6 +8,10 @@
     <version>1.0.0-SNAPSHOT</version>
     <packaging>pom</packaging>
 
+    <modules>
+        <module>beneficiary-service</module>
+    </modules>
+
     <name>POC Bancaire</name>
     <description>Socle Maven du POC bancaire basé sur des micro-services.</description>
 
