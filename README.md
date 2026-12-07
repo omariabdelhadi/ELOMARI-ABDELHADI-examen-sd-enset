@@ -441,10 +441,3 @@ Les appels d'outils MCP apparaissent dans la console du `chat-bot-service`.
 | Les modifications du code ne sont pas prises en compte | Arrêter le service, lancer `mvn clean package -DskipTests`, puis relancer. |
 
 ---
-
-## Suite du projet
-
-- **Q5** : services techniques (`config-service`, `discovery-service`, `gateway-service`)
-- **Q6** : interface web Angular
-- **Q7** : pipeline DevOps (Docker, Docker Compose, GitHub Actions)
-- **Q8** : solution de sécurité (authentification, contrôle d'accès, protection des communications)
